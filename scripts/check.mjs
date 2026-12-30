@@ -18,7 +18,8 @@ const CHATBOT_RESIDUE = [
 ];
 
 const NOT_X_BUT_Y = [
-  /(?<!\p{L})não (?:é )?(?:apenas|só|somente)(?!\p{L})[^.!?\n]{2,80}(?<!\p{L})(?:mas|e sim)(?!\p{L})/iu,
+  /(?<!\p{L})não (?:é |são |se trata )?(?:apenas|só|somente)(?!\p{L})[^.!?\n]{2,90}(?<!\p{L})(?:mas|e sim)(?!\p{L})/iu,
+  /(?<!\p{L})não (?:é|são|se trata) (?:apenas|só|somente)(?!\p{L})[^.!?\n]{2,90}[,.;]\s*(?:é|são|trata-se)(?!\p{L})/iu,
   /(?<!\p{L})mais do que(?!\p{L})[^.!?\n]{2,60},\s*(?:é|são|trata-se)(?!\p{L})/iu,
 ];
 

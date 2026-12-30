@@ -107,3 +107,23 @@ test("preserva emojis compostos com ZWJ e remove invisiveis soltos", () => {
   assert.equal(cleaned, "Dev 👩‍💻 comZWJ solto eespaco invisivel.");
   assert.equal(analyzeText(cleaned).counts.critica, 0);
 });
+
+test("detecta contraste 'nao e so X, e Y' na mesma frase e em duas frases", () => {
+  const singleSentence = analyzeText("Não é só uma ferramenta, é uma revolução.");
+  assert.equal(singleSentence.passed, false);
+  assert.ok(singleSentence.findings.some((f) => f.rule === "nao-apenas-x-mas-y"));
+
+  const twoSentences = analyzeText(
+    "Não é apenas um editor que abre em menos de um segundo. É uma virada de jogo para o time."
+  );
+  assert.equal(twoSentences.passed, false);
+  assert.ok(twoSentences.findings.some((f) => f.rule === "nao-apenas-x-mas-y"));
+
+  const neutral = analyzeText(
+    "Não é só isso que precisamos revisar hoje. Amanhã fechamos o cronograma."
+  );
+  assert.equal(
+    neutral.findings.some((f) => f.rule === "nao-apenas-x-mas-y"),
+    false
+  );
+});
