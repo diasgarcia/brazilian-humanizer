@@ -17,6 +17,10 @@ test("detecta padroes tipicos de IA em PT-BR", () => {
   assert.equal(res.passed, false);
   assert.ok(res.counts.critica >= 2, "esperava travessao e residuo de chatbot");
   assert.ok(res.counts.alta >= 4, "esperava emoji, title case, aquecimento, contraste e calque");
+  assert.ok(
+    res.findings.some((f) => f.rule === "aquecimento-vazio"),
+    "esperava detectar 'É importante destacar que'"
+  );
   assert.ok(res.counts.media >= 2, "esperava gerundio, vocabulario e bullets com rotulo");
 });
 
@@ -57,4 +61,32 @@ test("protege citacoes diretas entre aspas", () => {
   assert.equal(res.passed, true);
   assert.equal(res.counts.critica, 0);
   assert.equal(res.counts.alta, 0);
+});
+
+test("detecta expressoes com fronteira em letra acentuada", () => {
+  const opener = analyzeText(
+    "É importante destacar que a nossa solução reduz o tempo de resposta."
+  );
+  assert.equal(opener.passed, false);
+  assert.ok(opener.findings.some((f) => f.rule === "aquecimento-vazio"));
+
+  const notOnly = analyzeText(
+    "Não só acelera o processo, mas reduz os custos da operação."
+  );
+  assert.equal(notOnly.passed, false);
+  assert.ok(notOnly.findings.some((f) => f.rule === "nao-apenas-x-mas-y"));
+
+  const moreThan = analyzeText(
+    "Mais do que um editor, é uma plataforma completa."
+  );
+  assert.equal(moreThan.passed, false);
+  assert.ok(moreThan.findings.some((f) => f.rule === "nao-apenas-x-mas-y"));
+
+  const noFalsePositive = analyzeText(
+    "Ele não sócio da empresa, mas cliente antigo."
+  );
+  assert.equal(
+    noFalsePositive.findings.some((f) => f.rule === "nao-apenas-x-mas-y"),
+    false
+  );
 });

@@ -4,9 +4,9 @@ import fs from "node:fs";
 const INVISIBLE_RE = /[\u200B\u200C\u200D\u2060\uFEFF\u00AD\u202F]/g;
 
 const CHATBOT_RESIDUE = [
-  /ótima pergunta\b/i,
-  /excelente pergunta\b/i,
-  /você tem toda razão\b/i,
+  /(?<!\p{L})ótima pergunta(?!\p{L})/iu,
+  /(?<!\p{L})excelente pergunta(?!\p{L})/iu,
+  /(?<!\p{L})você tem toda razão(?!\p{L})/iu,
   /com certeza!/i,
   /espero ter ajudado/i,
   /fico à disposição/i,
@@ -15,33 +15,33 @@ const CHATBOT_RESIDUE = [
 ];
 
 const NOT_X_BUT_Y = [
-  /\bnão (?:é )?(?:apenas|só|somente)\b[^.!?\n]{2,80}\b(?:mas|e sim)\b/i,
-  /\bmais do que\b[^.!?\n]{2,60},\s*(?:é|são|trata-se)\b/i,
+  /(?<!\p{L})não (?:é )?(?:apenas|só|somente)(?!\p{L})[^.!?\n]{2,80}(?<!\p{L})(?:mas|e sim)(?!\p{L})/iu,
+  /(?<!\p{L})mais do que(?!\p{L})[^.!?\n]{2,60},\s*(?:é|são|trata-se)(?!\p{L})/iu,
 ];
 
 const STAGED_OPENERS = [
-  /\btemos o prazer de anunciar\b/i,
-  /\bestamos empolgados em anunciar\b/i,
-  /\bvamos mergulhar\b/i,
-  /\bvale ressaltar que\b/i,
-  /\bé importante destacar que\b/i,
-  /\bcabe mencionar que\b/i,
-  /\ba parte que ninguém conta\b/i,
-  /\bem sua essência\b/i,
-  /\bo que realmente importa\b/i,
-  /\bno fim das contas\b/i,
-  /\be é aí que a mágica acontece\b/i,
+  /(?<!\p{L})temos o prazer de anunciar(?!\p{L})/iu,
+  /(?<!\p{L})estamos empolgados em anunciar(?!\p{L})/iu,
+  /(?<!\p{L})vamos mergulhar(?!\p{L})/iu,
+  /(?<!\p{L})vale ressaltar que(?!\p{L})/iu,
+  /(?<!\p{L})é importante destacar que(?!\p{L})/iu,
+  /(?<!\p{L})cabe mencionar que(?!\p{L})/iu,
+  /(?<!\p{L})a parte que ninguém conta(?!\p{L})/iu,
+  /(?<!\p{L})em sua essência(?!\p{L})/iu,
+  /(?<!\p{L})o que realmente importa(?!\p{L})/iu,
+  /(?<!\p{L})no fim das contas(?!\p{L})/iu,
+  /(?<!\p{L})e é aí que a mágica acontece(?!\p{L})/iu,
 ];
 
 const CALQUES_PTBR = [
-  /\bmergulho profundo\b/i,
-  /\bvirada de jogo\b/i,
-  /\bsem costura\b/i,
-  /\bno coração d[aoe]\b/i,
-  /\bcapacitar usuários\b/i,
-  /\bnavegar pelo cenário\b/i,
-  /\ba fim de\b/i,
-  /\bcom o objetivo de\b/i,
+  /(?<!\p{L})mergulho profundo(?!\p{L})/iu,
+  /(?<!\p{L})virada de jogo(?!\p{L})/iu,
+  /(?<!\p{L})sem costura(?!\p{L})/iu,
+  /(?<!\p{L})no coração d[aoe](?!\p{L})/iu,
+  /(?<!\p{L})capacitar usuários(?!\p{L})/iu,
+  /(?<!\p{L})navegar pelo cenário(?!\p{L})/iu,
+  /(?<!\p{L})a fim de(?!\p{L})/iu,
+  /(?<!\p{L})com o objetivo de(?!\p{L})/iu,
 ];
 
 const AI_VOCAB_PTBR = [
@@ -235,7 +235,7 @@ export function analyzeText(rawText) {
     // AI vocab count across text
     const lower = trimmed.toLowerCase();
     for (const word of AI_VOCAB_PTBR) {
-      const re = new RegExp(`\\b${word}\\b`, "g");
+      const re = new RegExp(`(?<!\\p{L})${word}(?!\\p{L})`, "gu");
       const matches = lower.match(re);
       if (matches) {
         vocabCounts.set(word, (vocabCounts.get(word) || 0) + matches.length);
