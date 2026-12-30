@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/mascot.png" alt="Mascote do Brazilian Humanizer" width="180" />
+</p>
+
 # Brazilian Humanizer
 
 Uma agent skill que reescreve textos em português brasileiro com cara de IA para que soem naturais e diretos, sem mudar o sentido original.
