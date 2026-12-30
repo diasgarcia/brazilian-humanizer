@@ -49,12 +49,33 @@ para otimizar o seu fluxo de trabalho — garantindo mais produtividade,
 clareza e eficiência no dia a dia.
 ```
 
-Você também pode pedir:
+Você também pode escolher o modo de trabalho:
 
-- Apenas a reescrita final (comportamento padrão).
-- A reescrita acompanhada de um resumo curto das mudanças.
-- Apenas a revisão apontando o que mudar, sem editar arquivos.
-- Edição de arquivos Markdown, documentação ou páginas de produto, preservando código, comandos e URLs.
+| Modo | O que faz |
+|---|---|
+| Humanizar (padrão) | Devolve apenas o texto reescrito. |
+| Escrever | Cria um texto novo a partir de um briefing já sem vícios de IA e sem inventar fatos. |
+| Auditar | Aponta os trechos problemáticos e o motivo, sem alterar arquivos. |
+| Limpar marcas invisíveis | Remove caracteres Unicode ocultos (`zero-width space`, BOM, hífen suave) sem mexer no estilo. |
+
+A skill também edita arquivos Markdown, documentação ou páginas de produto preservando blocos de código, comandos e URLs.
+
+## Verificação automática (opcional)
+
+O repositório inclui `scripts/check.mjs` em Node.js puro (zero dependências). Agentes com acesso a terminal rodam o script automaticamente antes e depois de editar, mas você também pode usar direto no terminal:
+
+```bash
+# Auditar um arquivo
+node scripts/check.mjs caminho/do/texto.md
+
+# Saída estruturada em JSON
+node scripts/check.mjs caminho/do/texto.md --json
+
+# Remover caracteres Unicode invisíveis
+node scripts/check.mjs caminho/do/texto.md --clean
+```
+
+Quem usa a skill colando `SKILL.md` em chat web não precisa rodar nada: as regras funcionam do mesmo jeito sem o script.
 
 ## Instalação
 
