@@ -90,3 +90,20 @@ test("detecta expressoes com fronteira em letra acentuada", () => {
     false
   );
 });
+
+test("preserva emojis compostos com ZWJ e remove invisiveis soltos", () => {
+  const withEmojis = "Time de produto 👩‍💻, revisão 👩🏽‍💻, orgulho 🏳️‍🌈 e família 👨‍👩‍👧‍👦.";
+  const cleanRes = analyzeText(withEmojis);
+  assert.equal(cleanRes.passed, true);
+  assert.equal(cleanRes.counts.critica, 0);
+  assert.equal(cleanInvisible(withEmojis), withEmojis);
+
+  const mixed = "Dev 👩‍💻 com\u200DZWJ solto e\u200Bespaco invisivel.";
+  const mixedRes = analyzeText(mixed);
+  assert.equal(mixedRes.passed, false);
+  assert.equal(mixedRes.counts.critica, 1);
+
+  const cleaned = cleanInvisible(mixed);
+  assert.equal(cleaned, "Dev 👩‍💻 comZWJ solto eespaco invisivel.");
+  assert.equal(analyzeText(cleaned).counts.critica, 0);
+});

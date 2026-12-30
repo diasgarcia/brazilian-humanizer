@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 
-const INVISIBLE_RE = /[\u200B\u200C\u200D\u2060\uFEFF\u00AD\u202F]/g;
+// Preserva ZWJ (\u200D) quando une sequências de emoji compostas (ex.: 👩‍💻, 🏳️‍🌈),
+// mas continua detectando e removendo ZWJ solto e outros caracteres invisíveis.
+const INVISIBLE_RE =
+  /[\u200B\u200C\u2060\uFEFF\u00AD\u202F]|(?<![\p{Extended_Pictographic}\p{Emoji_Modifier}\uFE0F])\u200D|\u200D(?!\p{Extended_Pictographic})/gu;
 
 const CHATBOT_RESIDUE = [
   /(?<!\p{L})ótima pergunta(?!\p{L})/iu,
